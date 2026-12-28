@@ -37,11 +37,11 @@ html=f'''<!doctype html>
 <title>新春初売 ポイントアップ祭｜家具のソムリエ</title>
 <meta name="description" content="家具のソムリエの新春初売。店内ポイント最大10倍、ティファール福袋あり。2027年1月1日（金）0:00〜1月3日（日）23:59。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Jost:wght@600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=23"></head><body id="top">
-<aside class="rail l"><div class="panel hi"><img class="hitsuji" src="img/sheep-2027-v2.png" width="387" height="771" alt="HAPPY NEW YEAR 2027"></div><img class="lg" src="img/logo.svg" width="270" height="50" alt="家具のソムリエ"><img class="lt" src="img/left-hatsuuri.png" width="946" height="752" alt="新春 2027 初売り 1/1（金）2（土）3（日）"><div class="panel ten"><p>店内ポイント</p><p class="big"><i>最大</i><b>10</b><i>倍</i></p></div></aside>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Jost:wght@600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=25"></head><body id="top">
+<aside class="rail l"><img class="lg" src="img/logo.svg" width="270" height="50" alt="家具のソムリエ"><div class="panel hi"><img class="hitsuji" src="img/sheep-2027-v2.png" width="387" height="771" alt="HAPPY NEW YEAR 2027"></div><img class="lt" src="img/left-hatsuuri.png" width="946" height="752" alt="新春 2027 初売り 1/1（金）2（土）3（日）"><div class="panel ten"><p>店内ポイント</p><p class="big"><i>最大</i><b>10</b><i>倍</i></p></div></aside>
 <aside class="rail r"><div class="panel menu"><nav>{navh}</nav></div></aside>
 <main>
-<header class="top"><a href="{SHOP}"><img src="img/logo.svg" width="270" height="50" alt="家具のソムリエ"></a><a href="{SHOP}">ショップトップへ</a></header>
+<header class="top"><a href="{SHOP}"><img src="img/logo.svg" width="270" height="50" alt="家具のソムリエ"></a></header>
 <h1><img src="img/fv-6.jpg" width="1300" height="1705" alt="家具のソムリエ 2027 新春初売り ポイントアップ祭 1/1（金）0:00〜1/3（日）23:59"></h1>
 <div class="offers"><div><p>店内ポイント最大</p><p class="of"><b>10</b>倍</p></div><div><p>ティファール</p><p class="of fk">福袋あり</p></div></div>
 <p class="cdbar" data-cd></p>
