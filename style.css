@@ -36,7 +36,8 @@ footer{background:var(--ink);color:#fff;padding:34px 20px 150px}footer ul{list-s
 .rail{display:block;position:fixed;top:36px;width:240px}.rail.l{right:calc(50% + 355px)}.rail.r{left:calc(50% + 355px)}
 .panel{background:#fff;border-radius:16px;padding:22px 20px}.panel nav{margin-top:14px}.panel nav a{display:block;font-weight:700;font-size:14px;padding:9px 0;border-top:1px solid #f0dfb4}.panel nav a:hover{color:var(--red)}
 .ten{text-align:center;font-weight:900}.ten .big{color:var(--red);font-size:42px;line-height:1}.ten .big b{font:800 120px/1 Jost;letter-spacing:-.05em}.when{font-size:16px;line-height:1.5;margin:8px 0}.cd{font-size:13px;font-variant-numeric:tabular-nums}.cd span{display:block}.cd b{font:600 21px/1 Jost;margin:0 1px 0 3px}
-.hitsuji{display:block;width:auto;height:clamp(150px,calc(100vh - 390px),400px);margin:22px auto 4px}
+html:not(.ny) .hitsuji,html:not(.ny) .menu,.ny .before{display:none}
+.ny .hitsuji{display:block}.hitsuji{width:auto;height:clamp(150px,calc(100vh - 390px),400px);margin:22px auto 4px}
 .menu{margin-top:14px;padding:12px 20px}.menu nav{margin-top:0}.menu nav a:first-child{border-top:0}
 .ume{left:auto;right:calc(50% + 385px);width:180px;bottom:28px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
