@@ -17,7 +17,7 @@ def fuku(i,nm,sub,items,note,pr):
     return f'''<article class="fk"><a href="{item(i)}" target="_blank" rel="noopener"><img src="img/fuku-{i[-3:]}.jpg" width="1000" height="1000" alt="ティファール福袋 {nm}" loading="lazy"></a><div class="fb"><h3>{nm}<small>{sub}</small></h3><ul>{li}<li class="toku">特典 T-fal ぷくぷくシール</li></ul>{n}<p class="fp"><b>{pr}</b>円<small>税込</small></p><a class="btn" href="{item(i)}" target="_blank" rel="noopener">福袋の商品ページへ</a></div></article>'''
 # 梅の花（5枚の円の外周）
 pet=lambda r:''.join(f'<circle cx="{100+math.sin(k*2*math.pi/5)*50:.1f}" cy="{102-math.cos(k*2*math.pi/5)*50:.1f}" r="{r}"/>' for k in range(5))+f'<circle cx="100" cy="102" r="{r}"/>'
-flower=f'''<div class="ume" id="ume"><button type="button" aria-label="福袋ボタンを閉じる">×</button><a href="#fukubukuro"><svg viewBox="0 0 200 200" role="img" aria-label="福袋2027 一覧はこちら"><g fill="#fff">{pet(47)}</g><g fill="#d7000f">{pet(41)}</g><g fill="#fff" text-anchor="middle" font-weight="900"><text x="100" y="92" font-size="35">福袋</text><text x="100" y="126" font-size="35" class="en">2027</text><text x="100" y="148" font-size="15" font-weight="700">一覧はこちら</text></g></svg></a></div>'''
+flower=f'''<div class="ume" id="ume"><a href="#fukubukuro"><svg viewBox="0 0 200 200" role="img" aria-label="福袋2027 一覧はこちら"><g fill="#fff">{pet(47)}</g><g fill="#d7000f">{pet(41)}</g><g fill="#fff" text-anchor="middle" font-weight="900"><text x="100" y="92" font-size="35">福袋</text><text x="100" y="126" font-size="35" class="en">2027</text><text x="100" y="148" font-size="15" font-weight="700">一覧はこちら</text></g></svg></a></div>'''
 nav=[('fukubukuro','ティファール福袋'),('point10','ポイント10倍アイテム'),('tfal','ティファール人気セット'),('winter','冬のあったかアイテム'),('tower','tower 人気アイテム'),('entry','ポイントアップ祭エントリー'),('brand','ブランドから探す')]
 navh=''.join(f'<a href="#{a}">{b}</a>' for a,b in nav)
 P10=[('goods-01829','ラッセルホブス','エアフライオーブン','3L・ノンフライ調理','16,500~',10),('goods-01649','ラッセルホブス','電動ミル ソルト＆ペッパー','ミニ・2本セット','8,800',10),('goods-01646','コレール','フライパン 28cm','ガラス蓋付き','14,300~',10),('goods-01500','コレール','IHフライパン 26cm','ガラス蓋付き','13,200~',10),('goods-01603','トフィー','オーブントースター ミニ','1枚焼き','5,500',10),('goods-01599','トフィー','電気ケトル 0.8L','給湯ロック付き','5,500',10),('goods-045','トフィー','オーブントースター','レトロなデザイン','7,920',10),('goods-109','トフィー','ハーフ<wbr>ホットサンド<wbr>メーカー','食パン1枚で作れる','4,400~',10)]
@@ -59,7 +59,6 @@ html=f'''<!doctype html>
   els.forEach(function(x){{x.innerHTML=h}})}}
  t();setInterval(t,1000);
  var u=document.getElementById('ume'),f=document.getElementById('fukubukuro');
- u.querySelector('button').onclick=function(){{u.remove()}};
  // 福袋のコーナーを見ている間は隠す
  function k(){{var r=f.getBoundingClientRect(),h=innerHeight;u.classList.toggle('off',r.top<h*.5&&r.bottom>h*.3)}}
  addEventListener('scroll',k,{{passive:true}});addEventListener('resize',k);k();
