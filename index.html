@@ -54,9 +54,11 @@
  var FC=[['#f0bd55','#ffe9b0','#ffffff'],['#e8ad3c','#fff3d2','#ffffff']],FW=[['#d09a32','#bd8216','#ffffff'],['#fff3cf','#c98f22','#ffffff']];
  // 真ん中のFVと左右を交互に。FVの上は赤地・クリーム地の両方で映える金
  var FM=[['#f0b840','#e2a02a','#ffffff'],['#ffe08a','#e0a030','#ffffff']],turn=0;
- function launch(){var s=W<1200,m=s||turn++%2===0,o,X;
-  if(m){o=Math.min(W,650);X=W/2+(s?rnd(-.4,.04)*o:rnd(-.26,.08)*o)}else{X=W*rnd(.84,.93)}
-  R.push({x:X,y:H*.82,t:rnd(H*.14,H*(W<768?.44:.36)),k:(m?FM:FW)[Math.random()*2|0]})}
+ // 真ん中（文字の上）では開かない。PC=FVの左端と右の余白、スマホ=左端と右下（羊の下）を交互に
+ function launch(){var s=W<1200,l=turn++%2===0,X,T;
+  if(s){X=l?W/2-Math.min(W,650)*rnd(.38,.46):W/2+Math.min(W,650)*rnd(.36,.44);T=l?rnd(H*.16,H*.4):rnd(H*.5,H*.56)}
+  else{X=l?W/2-rnd(240,280):W*rnd(.85,.93);T=rnd(H*.14,H*.36)}
+  R.push({x:X,y:H*.82,t:T,k:(s||l?FM:FW)[Math.random()*2|0]})}
  function burst(r){var s=W<768,n=s?76:150,v=s?rnd(170,205):rnd(270,320);F.push({g:1,x:r.x,y:r.y,l:0,m:.7,z:s?70:120,c:s?'#fff0c4':'#fff7df'});
   for(var i=0;i<n;i++){var a=rnd(0,6.283),q=v*Math.pow(Math.random(),.38);F.push({x:r.x,y:r.y,vx:Math.cos(a)*q,vy:Math.sin(a)*q-18,l:0,m:rnd(2.3,3.5),k:r.k,h:[],p:rnd(0,6.3)})}}
  function frame(t){requestAnimationFrame(frame);
