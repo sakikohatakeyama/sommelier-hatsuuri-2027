@@ -2,13 +2,16 @@
 import math,urllib.parse as U
 SHOP='https://www.rakuten.co.jp/sommelier/'
 item=lambda i:f'https://item.rakuten.co.jp/sommelier/{i}/'
+# お気に入り登録用の商品番号（商品を足すときは商品ページの iid= の番号を追加）
+IID={'goods-01500': '10012187', 'goods-01520': '10012215', 'goods-01599': '10012305', 'goods-01603': '10012306', 'goods-01646': '10012356', 'goods-01649': '10012382', 'goods-01797': '10012833', 'goods-01829': '10012873', 'goods-01918': '10013291', 'goods-01931': '10013421', 'goods-045': '10010145', 'goods-109': '10010230', 't-fal-164': '10010216', 't-fal-345': '10012091', 't-fal-370': '10012173', 't-fal-433': '10012883', 't-fal-536': '10013453', 't-fal-537': '10013452', 't-fal-539': '10013451', 'ymj-00971': '10011147', 'ymj-01021': '10011389', 'ymj-01044': '10011325', 'ymj-01130': '10011453'}
+def btns(i,nm,t='購入する'):
+    return f'''<div class="cb"><a class="buy" href="{item(i)}" target="_blank" rel="noopener" aria-label="{nm} {t}">{t}</a><a class="fav" href="https://my.bookmark.rakuten.co.jp/?func=reg&amp;svid=101&amp;shop_bid=333706&amp;iid={IID[i]}&amp;itype=1" target="_blank" rel="noopener" aria-label="{nm} お気に入りに登録"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6.600a4.800 4.800 0 0 1 9 2.200C21 15 12 20.500 12 20.500z"/></svg>お気に入り</a></div>'''
 def card(i,br,nm,sub,pr,pt=None):
-    p=f'<span class="pt">ポイント<b>{pt}</b>倍</span>' if pt else ''
     alt=nm.replace('<wbr>','')
     y='〜' if pr.endswith('~') else ''
     # 価格が変動する商品は価格を '' にする（ページで確認の表示になる）
-    prh=f'<span class="pr"><b>{pr.rstrip("~")}</b><span class="u"><small>税込</small>円{y}</span></span>' if pr else '<span class="ck">価格は商品ページで<br>ご確認ください</span>'
-    return f'''<a class="card" href="{item(i)}" target="_blank" rel="noopener"><img src="img/items/{i}.jpg" width="480" height="480" alt="{br} {alt}" loading="lazy">{p}<span class="br">{br}</span><span class="nm">{nm}</span><span class="sub">{sub}</span>{prh}</a>'''
+    prh=f'<span class="pr"><b>{pr.rstrip("~")}</b><span class="u"><small>税込</small>円{y}</span></span>' if pr else '<span class="ck">価格は商品ページでご確認ください</span>'
+    return f'''<div class="card"><a class="ci" href="{item(i)}" target="_blank" rel="noopener"><img src="img/items/{i}.jpg" width="480" height="480" alt="{br} {alt}" loading="lazy"><span class="br">{br}</span><span class="nm">{nm}</span><span class="sub">{sub}</span>{prh}</a>{btns(i,alt)}</div>'''
 def sec(id,h,lead,cards,cls='',more=None):
     m=f'<a class="btn ghost" href="{more[1]}" target="_blank" rel="noopener">{more[0]}</a>' if more else ''
     return f'<section class="sec {cls}" id="{id}"><h2>{h}</h2><p class="lead">{lead}</p><div class="grid">{"".join(card(*c) for c in cards)}</div>{m}</section>'
@@ -17,7 +20,7 @@ def fuku(i,nm,sub,items,note,pr):
     li=''.join(f'<li>{x}</li>' for x in items)
     fp=f'<p class="fp"><b>{pr}</b>円<small>税込</small></p>' if pr else '<p class="ck">価格は商品ページでご確認ください</p>'
     n=f'<p class="fnote">{note}</p>' if note else ''
-    return f'''<article class="fk"><a href="{item(i)}" target="_blank" rel="noopener"><img src="img/fuku-{i[-3:]}.jpg" width="1000" height="1000" alt="ティファール福袋 {nm}" loading="lazy"></a><div class="fb"><h3>{nm}<small>{sub}</small></h3><ul>{li}<li class="toku">特典 T-fal ぷくぷくシール</li></ul>{n}{fp}<a class="btn" href="{item(i)}" target="_blank" rel="noopener">福袋の商品ページへ</a></div></article>'''
+    return f'''<article class="fk"><a href="{item(i)}" target="_blank" rel="noopener"><img src="img/fuku-{i[-3:]}.jpg" width="1000" height="1000" alt="ティファール福袋 {nm}" loading="lazy"></a><div class="fb"><h3>{nm}<small>{sub}</small></h3><ul>{li}<li class="toku">特典 T-fal ぷくぷくシール</li></ul>{n}{fp}{btns(i,'ティファール福袋 '+nm)}</div></article>'''
 # 梅の花（5枚の円の外周）
 pet=lambda r:''.join(f'<circle cx="{100+math.sin(k*2*math.pi/5)*50:.1f}" cy="{102-math.cos(k*2*math.pi/5)*50:.1f}" r="{r}"/>' for k in range(5))+f'<circle cx="100" cy="102" r="{r}"/>'
 flower=f'''<div class="ume" id="ume"><a href="#fukubukuro"><svg viewBox="0 0 200 200" role="img" aria-label="福袋2027 一覧はこちら"><g fill="#fff">{pet(47)}</g><g fill="#d7000f">{pet(41)}</g><g fill="#fff" text-anchor="middle" font-weight="900"><text x="100" y="92" font-size="35">福袋</text><text x="100" y="126" font-size="35" class="en">2027</text><text x="100" y="148" font-size="15" font-weight="700">一覧はこちら</text></g></svg></a></div>'''
@@ -34,7 +37,7 @@ html=f'''<!doctype html>
 <title>新春初売 ポイントアップ祭｜家具のソムリエ</title>
 <meta name="description" content="家具のソムリエの新春初売。店内ポイント最大10倍、ティファール福袋あり。2027年1月1日（金）0:00〜1月3日（日）23:59。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Jost:wght@600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=22"></head><body id="top">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Jost:wght@600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=23"></head><body id="top">
 <aside class="rail l"><div class="panel hi"><img class="hitsuji" src="img/sheep-2027-v2.png" width="387" height="771" alt="HAPPY NEW YEAR 2027"></div><img class="lg" src="img/logo.svg" width="270" height="50" alt="家具のソムリエ"><img class="lt" src="img/left-hatsuuri.png" width="946" height="752" alt="新春 2027 初売り 1/1（金）2（土）3（日）"><div class="panel ten"><p>店内ポイント</p><p class="big"><i>最大</i><b>10</b><i>倍</i></p></div></aside>
 <aside class="rail r"><div class="panel menu"><nav>{navh}</nav></div></aside>
 <main>
@@ -48,7 +51,7 @@ html=f'''<!doctype html>
 {fuku('t-fal-537','炊飯器＆ステンレス9点','セット',['ザ・ライス 遠赤外線IH炊飯器 5.5合','インジニオ・ネオ IHステンレス セット9'],'炊飯器の色は商品ページで選べます','')}
 </section>
 {sec('point10','<span class="h10"><i>ポイント</i><b>10</b><i>倍</i></span>アイテム','店内のポイント10倍アイテムを集めました。',P10,'cream')}
-{sec('tfal','ティファール人気セット','新しい年に、フライパンも新しく。',TF,'',('ティファールをもっと見る',S('ティファール')))}
+{sec('tfal','ティファール人気セット','新しい年に、フライパンも新しく。',TF,'red',('ティファールをもっと見る',S('ティファール')))}
 {sec('winter','冬のあったかアイテム','暖房・加湿器・ホットプレートでおうち時間を快適に。',WI,'cream')}
 {sec('tower','tower 人気アイテム','お部屋がすっきり片づく収納。ポイント5倍です。',TW,'',('towerをもっと見る',S('山崎実業 タワー')))}
 <section class="sec red entry" id="entry"><h2>お買い物の前に<br>エントリー</h2><p class="lead">楽天市場「新春ポイントアップ祭」は<br>エントリーが必要です。</p><dl><div><dt>期間</dt><dd>1/1（金）0:00〜1/3（日）23:59</dd></div><div><dt>対象</dt><dd>期間中のお買い物合計<br>5,000円（税込）以上</dd></div><div><dt>獲得上限</dt><dd>5,000ポイント（期間限定ポイント）</dd></div></dl><p class="warn">エントリー前のお買い物は対象になりません。</p><a class="btn gold" href="https://event.rakuten.co.jp/newyear/campaign/pointup/" target="_blank" rel="noopener">エントリーページへ</a></section>
