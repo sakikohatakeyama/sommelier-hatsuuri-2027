@@ -6,23 +6,26 @@ def card(i,br,nm,sub,pr,pt=None):
     p=f'<span class="pt">ポイント<b>{pt}</b>倍</span>' if pt else ''
     alt=nm.replace('<wbr>','')
     y='〜' if pr.endswith('~') else ''
-    return f'''<a class="card" href="{item(i)}" target="_blank" rel="noopener"><img src="img/items/{i}.jpg" width="480" height="480" alt="{br} {alt}" loading="lazy">{p}<span class="br">{br}</span><span class="nm">{nm}</span><span class="sub">{sub}</span><span class="pr"><b>{pr.rstrip("~")}</b><span class="u"><small>税込</small>円{y}</span></span></a>'''
+    # 価格が変動する商品は価格を '' にする（ページで確認の表示になる）
+    prh=f'<span class="pr"><b>{pr.rstrip("~")}</b><span class="u"><small>税込</small>円{y}</span></span>' if pr else '<span class="ck">価格は商品ページで<br>ご確認ください</span>'
+    return f'''<a class="card" href="{item(i)}" target="_blank" rel="noopener"><img src="img/items/{i}.jpg" width="480" height="480" alt="{br} {alt}" loading="lazy">{p}<span class="br">{br}</span><span class="nm">{nm}</span><span class="sub">{sub}</span>{prh}</a>'''
 def sec(id,h,lead,cards,cls='',more=None):
     m=f'<a class="btn ghost" href="{more[1]}" target="_blank" rel="noopener">{more[0]}</a>' if more else ''
     return f'<section class="sec {cls}" id="{id}"><h2>{h}</h2><p class="lead">{lead}</p><div class="grid">{"".join(card(*c) for c in cards)}</div>{m}</section>'
 S=lambda k:f'https://search.rakuten.co.jp/search/mall/{U.quote(k)}/?sid=333706'
 def fuku(i,nm,sub,items,note,pr):
     li=''.join(f'<li>{x}</li>' for x in items)
+    fp=f'<p class="fp"><b>{pr}</b>円<small>税込</small></p>' if pr else '<p class="ck">価格は商品ページでご確認ください</p>'
     n=f'<p class="fnote">{note}</p>' if note else ''
-    return f'''<article class="fk"><a href="{item(i)}" target="_blank" rel="noopener"><img src="img/fuku-{i[-3:]}.jpg" width="1000" height="1000" alt="ティファール福袋 {nm}" loading="lazy"></a><div class="fb"><h3>{nm}<small>{sub}</small></h3><ul>{li}<li class="toku">特典 T-fal ぷくぷくシール</li></ul>{n}<p class="fp"><b>{pr}</b>円<small>税込</small></p><a class="btn" href="{item(i)}" target="_blank" rel="noopener">福袋の商品ページへ</a></div></article>'''
+    return f'''<article class="fk"><a href="{item(i)}" target="_blank" rel="noopener"><img src="img/fuku-{i[-3:]}.jpg" width="1000" height="1000" alt="ティファール福袋 {nm}" loading="lazy"></a><div class="fb"><h3>{nm}<small>{sub}</small></h3><ul>{li}<li class="toku">特典 T-fal ぷくぷくシール</li></ul>{n}{fp}<a class="btn" href="{item(i)}" target="_blank" rel="noopener">福袋の商品ページへ</a></div></article>'''
 # 梅の花（5枚の円の外周）
 pet=lambda r:''.join(f'<circle cx="{100+math.sin(k*2*math.pi/5)*50:.1f}" cy="{102-math.cos(k*2*math.pi/5)*50:.1f}" r="{r}"/>' for k in range(5))+f'<circle cx="100" cy="102" r="{r}"/>'
 flower=f'''<div class="ume" id="ume"><a href="#fukubukuro"><svg viewBox="0 0 200 200" role="img" aria-label="福袋2027 一覧はこちら"><g fill="#fff">{pet(47)}</g><g fill="#d7000f">{pet(41)}</g><g fill="#fff" text-anchor="middle" font-weight="900"><text x="100" y="92" font-size="35">福袋</text><text x="100" y="126" font-size="35" class="en">2027</text><text x="100" y="148" font-size="15" font-weight="700">一覧はこちら</text></g></svg></a></div>'''
 nav=[('fukubukuro','ティファール福袋'),('point10','ポイント10倍アイテム'),('tfal','ティファール人気セット'),('winter','冬のあったかアイテム'),('tower','tower 人気アイテム'),('entry','ポイントアップ祭エントリー'),('brand','ブランドから探す')]
 navh=''.join(f'<a href="#{a}">{b}</a>' for a,b in nav)
 P10=[('goods-01829','ラッセルホブス','エアフライオーブン','3L・ノンフライ調理','16,500~',10),('goods-01649','ラッセルホブス','電動ミル ソルト＆ペッパー','ミニ・2本セット','8,800',10),('goods-01646','コレール','フライパン 28cm','ガラス蓋付き','14,300~',10),('goods-01500','コレール','IHフライパン 26cm','ガラス蓋付き','13,200~',10),('goods-01603','トフィー','オーブントースター ミニ','1枚焼き','5,500',10),('goods-01599','トフィー','電気ケトル 0.8L','給湯ロック付き','5,500',10),('goods-045','トフィー','オーブントースター','レトロなデザイン','7,920',10),('goods-109','トフィー','ハーフ<wbr>ホットサンド<wbr>メーカー','食パン1枚で作れる','4,400~',10)]
-TF=[('t-fal-433','ティファール','インジニオ・ネオ IHパレット 10点セット','IH・ガス火対応','13,800'),('t-fal-345','ティファール','インジニオ・ネオ IHチャコールグレー 8点セット','IH・ガス火対応','15,990'),('t-fal-164','ティファール','IHステンレス・アンリミテッド 9点セット','IH・ガス火対応','17,400~'),('t-fal-370','ティファール','スチーム アンド ミスト L','8L・加湿器','22,800')]
-WI=[('goods-01520','アラジン','グラファイトフレームヒーター','AEH-GF80B','29,980'),('goods-01797','象印','スチーム式加湿器 EE-DG50','木造8畳・洋室13畳','25,770'),('goods-01931','象印','スチーム式加湿器 EE-DG35','木造6畳・洋室10畳','22,880'),('goods-01918','ラッセルホブス','キュービック<wbr>ホットプレート','たこ焼き・波形・平面','13,200',10)]
+TF=[('t-fal-433','ティファール','インジニオ・ネオ IHパレット 10点セット','IH・ガス火対応',''),('t-fal-345','ティファール','インジニオ・ネオ IHチャコールグレー 8点セット','IH・ガス火対応',''),('t-fal-164','ティファール','IHステンレス・アンリミテッド 9点セット','IH・ガス火対応',''),('t-fal-370','ティファール','スチーム アンド ミスト L','8L・加湿器','')]
+WI=[('goods-01520','アラジン','グラファイトフレームヒーター','AEH-GF80B','29,980'),('goods-01797','象印','スチーム式加湿器 EE-DG50','木造8畳・洋室13畳',''),('goods-01931','象印','スチーム式加湿器 EE-DG35','木造6畳・洋室10畳',''),('goods-01918','ラッセルホブス','キュービック<wbr>ホットプレート','たこ焼き・波形・平面','13,200',10)]
 TW=[('ymj-01021','山崎実業 tower','折り畳み室内物干し','部屋干しに','12,100~',5),('ymj-01130','山崎実業 tower','キッチン家電下引き出し','スライドテーブル付き','12,650',5),('ymj-01044','山崎実業 tower','隠せる調味料ラック 2段','キッチン収納','15,950',5),('ymj-00971','山崎実業 tower','マグネット風呂イス','座面高さ25cm','4,620',5)]
 BR=[('tower','tower','山崎実業 タワー'),('tfal','ティファール','ティファール'),('russell','ラッセルホブス','ラッセルホブス'),('toffy','トフィー','トフィー'),('aladdin','アラジン','アラジン'),('twinbird','ツインバード','ツインバード'),('rin','RIN','リン'),('cado','cado','cado')]
 FX=open('_banner/fx.js').read()
@@ -31,18 +34,18 @@ html=f'''<!doctype html>
 <title>新春初売 ポイントアップ祭｜家具のソムリエ</title>
 <meta name="description" content="家具のソムリエの新春初売。店内ポイント最大10倍、ティファール福袋あり。2027年1月1日（金）0:00〜1月3日（日）23:59。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Jost:wght@600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=19"></head><body id="top">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Jost:wght@600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=21"></head><body id="top">
 <aside class="rail l"><div class="panel hi"><img class="hitsuji" src="img/sheep-2027-v2.png" width="387" height="771" alt="HAPPY NEW YEAR 2027"></div><img class="lg" src="img/logo.svg" width="270" height="50" alt="家具のソムリエ"><img class="lt" src="img/left-hatsuuri.png" width="946" height="752" alt="新春 2027 初売り 1/1（金）2（土）3（日）"><div class="panel ten"><p>店内ポイント</p><p class="big"><i>最大</i><b>10</b><i>倍</i></p></div></aside>
-<aside class="rail r"><div class="panel menu"><a href="{SHOP}"><img src="img/logo.svg" width="270" height="50" alt="家具のソムリエ"></a><nav>{navh}</nav></div></aside>
+<aside class="rail r"><div class="panel menu"><nav>{navh}</nav></div></aside>
 <main>
 <header class="top"><a href="{SHOP}"><img src="img/logo.svg" width="270" height="50" alt="家具のソムリエ"></a><a href="{SHOP}">ショップトップへ</a></header>
 <h1><img src="img/fv-6.jpg" width="1300" height="1705" alt="家具のソムリエ 2027 新春初売り ポイントアップ祭 1/1（金）0:00〜1/3（日）23:59"></h1>
 <div class="offers"><div><p>店内ポイント最大</p><p class="of"><b>10</b>倍</p></div><div><p>ティファール</p><p class="of fk">福袋あり</p></div></div>
 <p class="cdbar" data-cd></p>
 <section class="sec red" id="fukubukuro"><h2>ティファール福袋</h2><p class="lead">中身がわかるから選びやすい。人気家電をまとめた福袋です。</p>
-{fuku('t-fal-539','朝食セット','スノーホワイト',['メゾン コーヒーメーカー','ポップアップトースター'],'','8,700')}
-{fuku('t-fal-536','炊飯器＆片手圧力鍋','セット',['ザ・ライス 遠赤外線IH炊飯器 5.5合','セキュア トレンディ 6.2L'],'炊飯器の色は商品ページで選べます','21,610')}
-{fuku('t-fal-537','炊飯器＆ステンレス9点','セット',['ザ・ライス 遠赤外線IH炊飯器 5.5合','インジニオ・ネオ IHステンレス セット9'],'炊飯器の色は商品ページで選べます','32,130')}
+{fuku('t-fal-539','朝食セット','スノーホワイト',['メゾン コーヒーメーカー','ポップアップトースター'],'','')}
+{fuku('t-fal-536','炊飯器＆片手圧力鍋','セット',['ザ・ライス 遠赤外線IH炊飯器 5.5合','セキュア トレンディ 6.2L'],'炊飯器の色は商品ページで選べます','')}
+{fuku('t-fal-537','炊飯器＆ステンレス9点','セット',['ザ・ライス 遠赤外線IH炊飯器 5.5合','インジニオ・ネオ IHステンレス セット9'],'炊飯器の色は商品ページで選べます','')}
 </section>
 {sec('point10','<span class="h10"><i>ポイント</i><b>10</b><i>倍</i></span>アイテム','店内のポイント10倍アイテムを集めました。',P10,'cream')}
 {sec('tfal','ティファール人気セット','新しい年に、フライパンも新しく。',TF,'',('ティファールをもっと見る',S('ティファール')))}
