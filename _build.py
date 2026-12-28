@@ -25,12 +25,13 @@ TF=[('t-fal-433','ティファール','インジニオ・ネオ IHパレット 1
 WI=[('goods-01520','アラジン','グラファイトフレームヒーター','AEH-GF80B','29,980'),('goods-01797','象印','スチーム式加湿器 EE-DG50','木造8畳・洋室13畳','25,770'),('goods-01931','象印','スチーム式加湿器 EE-DG35','木造6畳・洋室10畳','22,880'),('goods-01918','ラッセルホブス','キュービック<wbr>ホットプレート','たこ焼き・波形・平面','13,200',10)]
 TW=[('ymj-01021','山崎実業 tower','折り畳み室内物干し','部屋干しに','12,100~',5),('ymj-01130','山崎実業 tower','キッチン家電下引き出し','スライドテーブル付き','12,650',5),('ymj-01044','山崎実業 tower','隠せる調味料ラック 2段','キッチン収納','15,950',5),('ymj-00971','山崎実業 tower','マグネット風呂イス','座面高さ25cm','4,620',5)]
 BR=[('tower','tower','山崎実業 タワー'),('tfal','ティファール','ティファール'),('russell','ラッセルホブス','ラッセルホブス'),('toffy','トフィー','トフィー'),('aladdin','アラジン','アラジン'),('twinbird','ツインバード','ツインバード'),('rin','RIN','リン'),('cado','cado','cado')]
+FX=open('_banner/fx.js').read()
 html=f'''<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>新春初売 ポイントアップ祭｜家具のソムリエ</title>
 <meta name="description" content="家具のソムリエの新春初売。店内ポイント最大10倍、ティファール福袋あり。2027年1月1日（金）0:00〜1月3日（日）23:59。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Jost:wght@600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=8"></head><body id="top">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Jost:wght@600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=9"></head><body id="top">
 <aside class="rail l"><div class="panel"><a href="{SHOP}"><img src="img/logo.svg" width="270" height="50" alt="家具のソムリエ"></a><img class="hitsuji" src="img/sheep-2027.png" width="395" height="1060" alt="HAPPY NEW YEAR 2027"><nav class="before">{navh}</nav></div><div class="panel menu"><nav>{navh}</nav></div></aside>
 <aside class="rail r"><div class="panel ten"><p>店内ポイント最大</p><p class="big"><b>10</b>倍</p><p class="when">1/1（金）0:00<br>〜1/3（日）23:59</p><p class="cd" data-cd></p></div></aside>
 <main>
@@ -50,7 +51,7 @@ html=f'''<!doctype html>
 <section class="sec red entry" id="entry"><h2>お買い物の前に<br>エントリー</h2><p class="lead">楽天市場「新春ポイントアップ祭」は<br>エントリーが必要です。</p><dl><div><dt>期間</dt><dd>1/1（金）0:00〜1/3（日）23:59</dd></div><div><dt>対象</dt><dd>期間中のお買い物合計<br>5,000円（税込）以上</dd></div><div><dt>獲得上限</dt><dd>5,000ポイント（期間限定ポイント）</dd></div></dl><p class="warn">エントリー前のお買い物は対象になりません。</p><a class="btn gold" href="https://event.rakuten.co.jp/newyear/campaign/pointup/" target="_blank" rel="noopener">エントリーページへ</a></section>
 <section class="sec" id="brand"><h2>ブランドから探す</h2><div class="brs">{"".join(f'<a href="{S(k)}" target="_blank" rel="noopener"><img src="img/brand/brand1000_{f}.jpg" width="500" height="500" alt="" loading="lazy">{n}</a>' for f,n,k in BR)}</div></section>
 <footer><ul><li>ポイント倍率は商品により異なります。各商品ページでご確認ください。</li><li>価格・在庫・ポイント倍率は予告なく変更になる場合があります。</li><li>福袋は在庫がなくなり次第、終了します。</li></ul><a class="btn" href="{SHOP}">ショップトップへ</a><img src="img/logo-white.svg" width="270" height="50" alt="家具のソムリエ"></footer>
-</main>{flower}
+</main><canvas id="fx" aria-hidden="true"></canvas>{flower}
 <script>
 (function(){{
  var s=new Date('2027-01-01T00:00:00+09:00'),e=new Date('2027-01-04T00:00:00+09:00'),els=document.querySelectorAll('[data-cd]');
@@ -65,5 +66,7 @@ html=f'''<!doctype html>
  function k(){{var r=f.getBoundingClientRect(),h=innerHeight;u.classList.toggle('off',r.top<h*.5&&r.bottom>h*.3)}}
  addEventListener('scroll',k,{{passive:true}});addEventListener('resize',k);k();
 }})();
-</script></body></html>'''
+</script>
+<script>
+{FX}</script></body></html>'''
 open('index.html','w').write(html)
