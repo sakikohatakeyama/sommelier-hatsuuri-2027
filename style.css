@@ -61,8 +61,8 @@ body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 .top{justify-content:center}
 /* 左右のパネル：上端=右メニューの上、下端=福袋の花の下にそろえる */
 @media(min-width:1200px){.rail{--w:min(260px,calc(50vw - 365px));width:var(--w)}.ume{left:calc(50% + 265px + min(260px,50vw - 365px)/2)}
-.rail.r{bottom:225px}.rail.r .menu{height:320px;display:flex;flex-direction:column;justify-content:center}
-.rail.l{height:501px;display:flex;flex-direction:column;justify-content:space-between}.rail.l>*{flex:none;margin:0!important}
+body{--b:max(44px,calc((100vh - 501px)*.6))}.ume{bottom:calc(var(--b) - 16px)}.rail.r{bottom:calc(var(--b) + 181px)}.rail.r .menu{height:320px;display:flex;flex-direction:column;justify-content:center}
+.rail.l{bottom:var(--b);height:501px;display:flex;flex-direction:column;justify-content:space-between}.rail.l>*{flex:none;margin:0!important}
 .rail.l .lg{position:relative;top:-2px;width:104.35%;max-width:none;height:auto;margin-left:-1.84%!important}
 html:not(.ny) .rail.l .lt{margin-top:auto!important;margin-bottom:26px!important}.rail.l .hi{padding:0}.rail.l .hitsuji{height:236px}
 .rail.l .ten{padding:21px 8px 19px;font-size:25px}.rail.l .ten i{font-size:35px}.rail.l .ten b{font-size:84px}}
