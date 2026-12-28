@@ -49,7 +49,7 @@
  var KC=['#ffd95c','#ffffff','#f3b72e','#ffb3bf','#ff5a66'];
  var KW=['#ffffff','#b87a0f','#ffffff','#d9a02a','#e8485a'];
  function piece(y){return{x:rnd(0,W),y:y,w:rnd(6,11),h:rnd(9,15),v:rnd(38,82),s:rnd(.5,1.4),a:rnd(0,6.3),r:rnd(-1.6,1.6),f:rnd(0,6.3),fs:rnd(2,4.5),c:(W<1200?KC:KW)[Math.random()*5|0]}}
- function paper(){P=[];for(var i=0,n=W<768?26:64;i<n;i++)P.push(piece(rnd(-H*.4,H)))}
+ function paper(){P=[];for(var i=0,n=W<768?14:32;i<n;i++)P.push(piece(rnd(-H*.4,H)))}
  var FC=[['#ffd23d','#ffffff','#ff8a3c'],['#ffffff','#ffc928','#ff9db0'],['#ffa52e','#ffe27a','#ffffff'],['#ff9db0','#ffffff','#ffc928']];
  var FW=[['#b87a0f','#ffffff','#d9a02a'],['#ffffff','#b87a0f','#ffffff'],['#a86c08','#d9a02a','#ffffff'],['#b87a0f','#ffffff','#e8485a']];
  function launch(){var s=W<768,e=s?.13:.22,q=rnd(0,e);R.push({x:W*(Math.random()<.5?q:1-q),y:H*.8,t:rnd(H*.08,H*(s?.5:.42)),k:(W<1200?FC:FW)[Math.random()*4|0]})}
