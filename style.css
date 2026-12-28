@@ -30,16 +30,16 @@ h2{text-align:center;font-weight:900;font-size:clamp(26px,8vw,54px);line-height:
 .brs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px;text-align:center;font-size:12px;font-weight:700}.brs img{border:1px solid #eadfd0;border-radius:10px;margin-bottom:4px}
 footer{background:var(--ink);color:#fff;padding:34px 20px 150px}footer ul{list-style:none;font-size:13px;margin-bottom:22px}footer li{padding-left:1.1em;text-indent:-1.1em}footer li:before{content:"※"}footer>img{width:200px;margin:30px auto 0}
 .rail{display:none}
-.ume{position:fixed;left:8px;bottom:12px;width:112px;z-index:9;transition:opacity .25s,visibility .25s}.ume.off{opacity:0;visibility:hidden}
+.ume{position:fixed;right:8px;bottom:12px;width:112px;z-index:9;transition:opacity .25s,visibility .25s}.ume.off{opacity:0;visibility:hidden}
 .ume a{display:block;filter:drop-shadow(0 3px 6px rgba(90,0,8,.35));transition:transform .2s}.ume a:hover{transform:scale(1.06)}.ume .en{font-family:Jost;font-weight:800;letter-spacing:.02em}
 @media(min-width:1200px){
-.rail{display:block;position:fixed;top:36px;width:240px}.rail.l{right:calc(50% + 355px)}.rail.r{left:calc(50% + 355px)}
+.rail{display:block;position:fixed;width:240px}.rail.l{top:50%;transform:translateY(-50%)}.rail.r{top:max(24px,calc(50vh - 197px))}.rail.l{right:calc(50% + 355px)}.rail.r{left:calc(50% + 355px)}
 .panel{background:#fff;border-radius:16px;padding:22px 20px}.panel nav{margin-top:14px}.panel nav a{display:block;font-weight:700;font-size:14px;padding:9px 0;border-top:1px solid #f0dfb4}.panel nav a:hover{color:var(--red)}
 .ten{text-align:center;font-weight:900}.ten .big{color:var(--red);font-size:42px;line-height:1}.ten .big b{font:800 120px/1 Jost;letter-spacing:-.05em}.when{font-size:16px;line-height:1.5;margin:8px 0}.cd{font-size:13px;font-variant-numeric:tabular-nums}.cd span{display:block}.cd b{font:600 21px/1 Jost;margin:0 1px 0 3px}
 html:not(.ny) .hitsuji,html:not(.ny) .menu,.ny .before{display:none}
-.ny .hitsuji{display:block}.hitsuji{width:auto;height:clamp(150px,calc(100vh - 390px),400px);margin:22px auto 4px}
+.ny .hitsuji{display:block}.hitsuji{width:auto;height:clamp(130px,calc(100vh - 540px),320px);margin:22px auto 4px}
 .menu{margin-top:14px;padding:12px 20px}.menu nav{margin-top:0}.menu nav a:first-child{border-top:0}
-.ume{left:auto;right:calc(50% + 385px);width:180px;bottom:28px}}
+.ume{right:auto;left:calc(50% + 385px);width:180px;bottom:28px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 #point10 h2{font-size:clamp(26px,7.8vw,52px);white-space:nowrap}
 .nm:has(wbr){word-break:keep-all}

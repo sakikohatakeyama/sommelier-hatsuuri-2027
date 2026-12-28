@@ -30,9 +30,9 @@ html=f'''<!doctype html>
 <title>新春初売 ポイントアップ祭｜家具のソムリエ</title>
 <meta name="description" content="家具のソムリエの新春初売。店内ポイント最大10倍、ティファール福袋あり。2027年1月1日（金）0:00〜1月3日（日）23:59。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Jost:wght@600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=6"></head><body id="top">
-<aside class="rail l"><div class="panel"><a href="{SHOP}"><img src="img/logo.svg" width="270" height="50" alt="家具のソムリエ"></a><img class="hitsuji" src="img/sheep-2027.png" width="395" height="1060" alt="HAPPY NEW YEAR 2027"><nav class="before">{navh}</nav></div></aside>
-<aside class="rail r"><div class="panel ten"><p>店内ポイント最大</p><p class="big"><b>10</b>倍</p><p class="when">1/1（金）0:00<br>〜1/3（日）23:59</p><p class="cd" data-cd></p></div><div class="panel menu"><nav>{navh}</nav></div></aside>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Jost:wght@600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=7"></head><body id="top">
+<aside class="rail l"><div class="panel"><a href="{SHOP}"><img src="img/logo.svg" width="270" height="50" alt="家具のソムリエ"></a><img class="hitsuji" src="img/sheep-2027.png" width="395" height="1060" alt="HAPPY NEW YEAR 2027"><nav class="before">{navh}</nav></div><div class="panel menu"><nav>{navh}</nav></div></aside>
+<aside class="rail r"><div class="panel ten"><p>店内ポイント最大</p><p class="big"><b>10</b>倍</p><p class="when">1/1（金）0:00<br>〜1/3（日）23:59</p><p class="cd" data-cd></p></div></aside>
 <main>
 <header class="top"><a href="{SHOP}"><img src="img/logo.svg" width="270" height="50" alt="家具のソムリエ"></a><a href="{SHOP}">ショップトップへ</a></header>
 <h1><img src="img/fv-5.jpg" width="1300" height="1640" alt="家具のソムリエ 2027 新春初売 ポイントアップ祭 1/1（金）0:00〜1/3（日）23:59 店内ポイント最大10倍 ティファール福袋あります"></h1>
