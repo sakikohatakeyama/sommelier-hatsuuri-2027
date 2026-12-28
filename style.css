@@ -43,3 +43,8 @@ html:not(.ny) .hitsuji,html:not(.ny) .menu,.ny .before{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 #point10 h2{font-size:clamp(26px,7.8vw,52px);white-space:nowrap}
 .nm:has(wbr){word-break:keep-all}
+
+.offers{position:relative;margin-top:-3px;background:var(--red);display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2.6vw,18px);padding:0 clamp(12px,3.6vw,26px) clamp(22px,5vw,34px);container-type:inline-size}
+.offers>div{background:#fff;border:3px solid #e3b85a;border-radius:18px;padding:3.4cqw 0 3cqw;text-align:center;font-weight:900;color:var(--ink);line-height:1.2;font-size:4.5cqw;white-space:nowrap}
+.offers .of{color:var(--red);font-size:9.6cqw;line-height:1;height:16cqw;display:flex;align-items:baseline;justify-content:center;margin-top:1cqw}
+.offers .of b{font:800 18.5cqw/16cqw Jost;letter-spacing:-.05em;margin-right:.06em}.offers .fk{align-items:center;font-size:10.2cqw}
