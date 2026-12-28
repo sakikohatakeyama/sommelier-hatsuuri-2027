@@ -37,7 +37,7 @@ html=f'''<!doctype html>
 <title>新春初売 ポイントアップ祭｜家具のソムリエ</title>
 <meta name="description" content="家具のソムリエの新春初売。店内ポイント最大10倍、ティファール福袋あり。2027年1月1日（金）0:00〜1月3日（日）23:59。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Jost:wght@600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=26"></head><body id="top">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Jost:wght@600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=27"></head><body id="top">
 <aside class="rail l"><img class="lg" src="img/logo.svg" width="270" height="50" alt="家具のソムリエ"><div class="panel hi"><img class="hitsuji" src="img/sheep-2027-v2.png" width="387" height="771" alt="HAPPY NEW YEAR 2027"></div><img class="lt" src="img/left-hatsuuri.png" width="946" height="752" alt="新春 2027 初売り 1/1（金）2（土）3（日）"><div class="panel ten"><p>店内ポイント</p><p class="big"><i>最大</i><b>10</b><i>倍</i></p></div></aside>
 <aside class="rail r"><div class="panel menu"><nav>{navh}</nav></div></aside>
 <main>
