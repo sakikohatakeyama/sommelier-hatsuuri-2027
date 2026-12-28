@@ -66,3 +66,15 @@ body{--b:max(44px,calc((100vh - 501px)*.6))}.ume{bottom:calc(var(--b) - 16px)}.r
 .rail.l .lg{position:relative;top:-2px;width:104.35%;max-width:none;height:auto;margin-left:-1.84%!important}
 html:not(.ny) .rail.l .lt{margin-top:auto!important;margin-bottom:26px!important}.rail.l .hi{padding:0}.rail.l .hitsuji{height:236px}
 .rail.l .ten{padding:21px 8px 19px;font-size:25px}.rail.l .ten i{font-size:35px}.rail.l .ten b{font-size:84px}}
+/* スマホ・タブレット：ヘッダー固定＋ハンバーガーメニュー（1200px以上は右の固定メニュー） */
+.hb,.spnav,.spbg{display:none}
+@media(max-width:1199px){.top{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 6px rgba(90,0,8,.14)}main{overflow:visible;overflow-x:clip}.sec{scroll-margin-top:43px}
+.hb{display:block;position:absolute;right:4px;top:50%;width:48px;height:48px;margin-top:-24px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hb i{position:absolute;left:12px;width:24px;height:3px;border-radius:2px;background:#1a1513;transition:transform .2s,opacity .2s}.hb i:nth-child(1){top:15px}.hb i:nth-child(2){top:23px}.hb i:nth-child(3){top:31px}
+.mo .hb i:nth-child(1){transform:translateY(8px) rotate(45deg)}.mo .hb i:nth-child(2){opacity:0}.mo .hb i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.spnav{display:block;position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - 56px);overflow:auto;padding:4px 20px 14px;background:#fff;border-top:1px solid #eadfca;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+.spnav a{display:block;padding:15px 4px;border-bottom:1px solid #eadfca;color:#1a1513;font-size:16px;font-weight:700;line-height:1.4;text-decoration:none}.spnav a:last-child{border-bottom:0}
+.mo .spnav{visibility:visible;opacity:1}
+.spbg{display:block;position:fixed;inset:0;z-index:15;background:rgba(30,10,5,.5);visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}.mo .spbg{visibility:visible;opacity:1}}
+/* PC右メニュー：白い背景なし */
+@media(min-width:1200px){.rail.r .menu{background:none;box-shadow:none;border:0;border-radius:0;padding:0}.rail.r .menu nav{height:100%;display:flex;flex-direction:column;justify-content:space-between}.rail.r .menu nav a{flex:1;display:flex;align-items:center;padding:0 2px;font-size:16px;color:#1a1513;border:0;border-bottom:1px solid rgba(90,55,0,.45)}.rail.r .menu nav a:first-child{border-top:1px solid rgba(90,55,0,.45)}.rail.r .menu nav a:hover{color:#c8000a}}
