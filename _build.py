@@ -35,7 +35,7 @@ html=f'''<!doctype html>
 <aside class="rail r"><div class="panel ten"><p>店内ポイント最大</p><p class="big"><b>10</b>倍</p><p class="when">1/1（金）0:00<br>〜1/3（日）23:59</p><p class="cd" data-cd></p></div></aside>
 <main>
 <header class="top"><a href="{SHOP}"><img src="img/logo.svg" width="270" height="50" alt="家具のソムリエ"></a><a href="{SHOP}">ショップトップへ</a></header>
-<h1><img src="img/fv.jpg" width="1300" height="1560" alt="新春初売 ポイントアップ祭 1/1（金）0:00〜1/3（日）23:59 店内ポイント最大10倍 ティファール福袋"></h1>
+<h1><img src="img/fv-2.jpg" width="1300" height="1740" alt="家具のソムリエ 2027 新春初売り ポイントアップ祭 1/1（金）0:00〜1/3（日）23:59 店内ポイント最大10倍 ティファール福袋"></h1>
 <p class="cdbar" data-cd></p>
 <section class="sec red" id="fukubukuro"><h2>ティファール福袋</h2><p class="lead">中身がわかるから選びやすい。人気家電をまとめた福袋です。</p>
 {fuku('t-fal-539','朝食セット','スノーホワイト',['メゾン コーヒーメーカー','ポップアップトースター'],'','8,700')}
